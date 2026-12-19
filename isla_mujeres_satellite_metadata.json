@@ -1,0 +1,74 @@
+{
+  "file": "isla_mujeres_satellite.jpg",
+  "what": "Natural-colour satellite / aerial orthoimage mosaic of Isla Mujeres cropped to the exact project bounding box, north up, no labels, no overlays.",
+  "bbox_wgs84": {
+    "west": -86.75303,
+    "south": 21.20137,
+    "east": -86.71041,
+    "north": 21.2657
+  },
+  "crs": {
+    "epsg": 3857,
+    "name": "WGS 84 / Pseudo-Mercator (Web Mercator)"
+  },
+  "projected_extent_m_epsg3857": {
+    "xmin": -9657303.124373585,
+    "xmax": -9652558.687675975,
+    "ymin": 2415906.069926921,
+    "ymax": 2423588.8199128807,
+    "width": 4744.436697609723,
+    "height": 7682.7499859598465
+  },
+  "raster": {
+    "width_px": 7945,
+    "height_px": 12865,
+    "pixel_size_x_m_epsg3857": 0.597160062631809,
+    "pixel_size_y_m_epsg3857": 0.5971822764057401,
+    "north_up": true,
+    "ground_pixel_size_m_nominal": {
+      "x": 0.5565,
+      "y": 0.5567,
+      "note": "approximate ground size at 21.23 N (Mercator scale factor ~1.073)"
+    }
+  },
+  "web_mercator_world_file": "isla_mujeres_satellite.pgw",
+  "world_file_values": [
+    0.597160062631809,
+    0.0,
+    0.0,
+    -0.5971822764057401,
+    -9657302.825793553,
+    2423588.5213217423
+  ],
+  "source": {
+    "name": "Esri World Imagery (ArcGIS Online MapServer)",
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "tile_matrix": "EPSG:3857, zoom 18, 256 px tiles, 32 x 51 tiles = 1632 tiles",
+    "retrieval_date": "2026-12-19",
+    "attribution": "Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community",
+    "note": "Mosaic of cached imagery tiles; imagery capture dates and seasons vary by tile. Subject to Esri / data provider terms; keep attribution when reusing."
+  },
+  "processing": "Cached Esri World Imagery z18 tiles assembled unscaled; bicubic affine resample to the exact WGS84 bounding box (sub-pixel grid alignment). JPEG quality 90, 4:2:2 chroma. The 104 Esri no-data placeholder tiles (open ocean only, NE corner of the frame, about 2 km or more from land) were filled with a seamless cartographic ocean reconstruction (see gap_fill).",
+  "preview_file": "isla_mujeres_satellite_preview.jpg",
+  "reference_bbox_note": "This image is an EPSG:3857 Web Mercator crop with the exact WGS84 bounds. The vector maps and heightmaps use the project local Transverse Mercator projection, so overlay them using their own projection/bounds rather than this .pgw.",
+  "gap_fill": {
+    "needed": true,
+    "where": "Open ocean in the north-east corner of the frame (east of the island, WGS84 approx. lon -86.7276..-86.7104, lat 21.2477..21.2657); no land, reef or shoreline involved.",
+    "extent": "104 z18 Esri World Imagery tiles returned a dark-blue no-data placeholder instead of imagery (x 67920..67931, y 115218..115231; rows 115218-115219 x>=67920, rows 115220-115227 x>=67924, rows 115228-115231 x>=67928).",
+    "min_distance_to_osm_land_m": 2056.1,
+    "method": "Colour-matched procedural ocean fill built ONLY from the surrounding valid Esri imagery: low-frequency water colour was interpolated across the gap from the surrounding valid Esri ocean (box low-pass of valid pixels, then Laplace interpolation on a coarse grid) and combined with real high-frequency Esri wave texture sampled from two clean valid open-ocean patches in the same scene (mirror-tiled, contrast-normalised and irregularly cross-faded), then feathered into the surrounding real pixels over ~180 px. No third-party imagery was added.",
+    "note": "The island, coastline, shallows and all land detail are untouched real Esri World Imagery. The NE open-ocean corner is a plausible reconstruction, not real satellite imagery for that specific water area; do not use that corner for water-surface or wave analysis."
+  },
+  "preview": {
+    "file": "isla_mujeres_satellite_preview.jpg",
+    "width_px": 2000,
+    "height_px": 3239,
+    "note": "Downsampled quick-look preview of the full image (Lanczos)."
+  },
+  "files": [
+    "isla_mujeres_satellite.jpg",
+    "isla_mujeres_satellite_preview.jpg",
+    "isla_mujeres_satellite.pgw",
+    "isla_mujeres_satellite_metadata.json"
+  ]
+}

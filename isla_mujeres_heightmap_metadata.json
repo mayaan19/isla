@@ -1,0 +1,106 @@
+{
+  "name": "Isla Mujeres elevation / depth map (high-resolution, INEGI CEM 4.0 15 m source)",
+  "version": 2,
+  "crs": {
+    "type": "Transverse Mercator (local, Blender-OSM convention)",
+    "central_meridian_deg": -86.73171997070312,
+    "latitude_of_origin_deg": 21.233534812927246,
+    "scale_factor": 1.0,
+    "sphere_radius_m": 6378137.0
+  },
+  "bbox_wgs84": {
+    "min_lon": -86.75303,
+    "min_lat": 21.20137,
+    "max_lon": -86.71041,
+    "max_lat": 21.2657
+  },
+  "projected_extent_m": {
+    "xmin": -2211.6581937431483,
+    "xmax": 2211.6521126010252,
+    "ymin": -3580.4218551595905,
+    "ymax": 3580.7613537629127,
+    "width": 4423.310306344174,
+    "height": 7161.183208922503
+  },
+  "raster": {
+    "width_px": 11314,
+    "height_px": 18317,
+    "pixel_size_x_m": 0.39095901593991284,
+    "pixel_size_y_m": 0.3909583015189443,
+    "north_up": true,
+    "total_pixels": 207238538,
+    "pixel_count_vs_previous_1600x2590": 50.01,
+    "linear_resolution_gain_vs_previous": 7.07,
+    "world_file": "isla_mujeres_heightmap_16bit.pgw"
+  },
+  "encoding": {
+    "bit_depth": 16,
+    "black_m": 0.0,
+    "white_m": 24.0,
+    "formula": "elevation_m = (DN / 65535) * 24.0",
+    "dn_formula": "DN = round(elevation_m / 24.0 * 65535)",
+    "ocean_fill_m": 0.0,
+    "mask": "land polygons from OSM coastline; all pixels outside them are 0; inside land elevations are clipped to 0..24 m",
+    "color_space": "linear grayscale; load as Non-Color in Blender"
+  },
+  "resampling": {
+    "method": "Catmull-Rom bicubic interpolation of the native CEM 15 m grid (EPSG:3857) at output pixel centres, followed by high-resolution OSM coastline mask",
+    "true_dem_ground_sample_m": 15.0,
+    "note": "The output grid is much finer than the 15 m source spacing. Detail finer than 15 m is interpolated, not new measured survey detail; the genuine sharpness gain comes from replacing 30 m SRTM with 15 m INEGI CEM 4.0."
+  },
+  "vertical_datum": "orthometric metres above sea level (INEGI CEM 4.0); source elevations are integer-valued (1 m quantization)",
+  "source": {
+    "elevation": "INEGI CEM 4.0 (Continuo de Elevaciones Mexicano 4.0), 15 m; WCS coverage cem4_workespace:cem15m_3857 from https://gaia.inegi.org.mx/geoserver/wcs, retrieved 2026-12-19; GeoTIFF clip 307 x 492 cells in EPSG:3857 (15.845 x 15.859 m), no-data value 32767",
+    "superseded_elevation": "SRTM 1 arc-second (30 m) from the supplied Blender-OSM Terrain mesh (used in version 1)",
+    "coastline": "OpenStreetMap contributors, ODbL (Overpass extract 2026-12-19)"
+  },
+  "stats_land_m": {
+    "min": 0.0,
+    "max": 23.125,
+    "mean": 6.35,
+    "median": 4.403,
+    "p95": 18.998,
+    "p99": 21.042,
+    "zero_elevation_pixels": 1488861,
+    "note": "computed over all land-mask pixels of the 11314 x 18317 raster, including clipped 0 m coastal / inland-water pixels"
+  },
+  "stats_cem_native_land_m": {
+    "cells": 18532,
+    "cells_missing_data": 0,
+    "raw_min": -2,
+    "raw_max": 23,
+    "negative_cells_clipped_to_0": 851,
+    "clipped_mean": 6.348,
+    "clipped_median": 4.0,
+    "clipped_p95": 19.0
+  },
+  "checks": {
+    "land_pixels": 26465592,
+    "land_area_km2": 4.0452,
+    "native_valid_cells_outside_osm_land_masked_to_zero": 14552,
+    "highest_raster_value": {
+      "elevation_m": 23.125,
+      "lat": 21.209299,
+      "lon": -86.719554,
+      "px": [
+        8886,
+        16059
+      ]
+    },
+    "highest_native_cem_cell": {
+      "elevation_m": 23,
+      "lat": 21.213153,
+      "lon": -86.722468
+    }
+  },
+  "companion_8bit_preview": {
+    "file": "isla_mujeres_heightmap_8bit.png",
+    "width_px": 5657,
+    "height_px": 9159,
+    "pixel_size_x_m": 0.7819180318798257,
+    "pixel_size_y_m": 0.7818739173405942,
+    "encoding": "elevation_m = (DN8 / 255) * 24.0",
+    "world_file": "isla_mujeres_heightmap_8bit.pgw",
+    "note": "half-resolution preview for quick viewing; the 16-bit file is authoritative"
+  }
+}
