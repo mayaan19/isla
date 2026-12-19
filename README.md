@@ -11,7 +11,7 @@ Exact geographic extent (WGS84, west / south / east / north):
 | File | What it is |
 |---|---|
 | `isla_mujeres_map.svg` | Main layered vector map: ocean, land, vegetation, inland water, footpaths, roads, place labels, title block, legend, north arrow, scale bar, attribution. |
-| `isla_mujeres_map_roads_only.svg` | **Colored companion SVG**: transparent background, land-cover colours (white urban, green vegetation, light-brown beaches, stone-coloured uplands and more) + all roads/paths; no visible text, no water and no building footprints. |
+| `isla_mujeres_map_roads_only.svg` | **Colored companion SVG**: transparent background, land-cover colours (white urban, green vegetation, light-brown beaches, blue inland lagoons and ponds, stone-coloured uplands and more) + all roads/paths; no visible text, no ocean water and no building footprints. |
 | `isla_mujeres_heightmap_16bit.png` | **Primary elevation / depth map.** 16-bit grayscale, **11314 × 18317 px**, INEGI CEM 4.0 15 m source. Black = 0 m, white = 24 m. |
 | `isla_mujeres_heightmap_8bit.png` | 8-bit preview of the same elevation model at half resolution (5657 × 9159 px) for quick viewing. |
 | `isla_mujeres_heightmap_16bit.pgw` | World file for the 16-bit heightmap in the local Transverse Mercator system below. |
@@ -21,6 +21,9 @@ Exact geographic extent (WGS84, west / south / east / north):
 | `isla_mujeres_satellite_preview.jpg` | 2000 × 3239 px quick-look preview of the satellite image. |
 | `isla_mujeres_satellite.pgw` | World file for the satellite JPEG in **EPSG:3857 Web Mercator** (not the local TM projection of the vectors/heightmap). |
 | `isla_mujeres_satellite_metadata.json` | Machine-readable bounds, Web Mercator extent, pixel size, world-file values, source/attribution and gap-fill disclosure. |
+| `isla_mujeres_relief.blend` | **Blender 5.2 scene**: colored `isla_mujeres_map_roads_only.svg` (rasterised and packed) draped over a 1132 × 1832 elevated mesh built from the 16-bit heightmap at **true 1:1 scale** (Z = 0–23.1 m, no exaggeration), EEVEE lighting, ocean and hero camera. |
+| `isla_mujeres_relief_render.png` | 2560 × 1920 hero render of the Blender relief scene (whole island, oblique view from the south-west). |
+| `isla_mujeres_relief_detail.png` | 1920 × 1440 closer view of the southern town / ridge relief. |
 
 ## Map SVGs
 
@@ -42,14 +45,14 @@ Road styling: orange = tertiary/main road; white = residential street; thin pale
 The file name is unchanged, but this variant is now a colored land-cover / roads map. It contains the land base, clipped land-cover polygons, coastline outline and the full road and path network.
 
 - **Transparent background** — no ocean rectangle, no shallows, no shadow.
-- **No water is drawn**: no ocean fill, no inland lakes (e.g. Salina Grande), no marina basin, no swimming pools. OSM `natural=water`, `leisure=marina`, `leisure=swimming_pool` polygons are intentionally omitted, as are offshore wrecks and the underwater museum polygon. Where inland water would be, the neutral land base shows through.
+- **Inland water is drawn in blue** — the 12 OSM `natural=water` polygons inside the island (Salina Grande in the south-centre, the Salina Chica lagoons in the north and the smaller ponds) are included in the `inland-water` layer with the same geometry and `#97cadb` fill as the main map. Ocean / sea water (including the Laguna Makax channel and the outer coast), marina basins, non-`natural=water` swimming pools, offshore wrecks and the underwater museum polygon are not drawn; they remain transparent. (Earlier versions of this variant wrongly left the inland lagoons transparent, so the land base showed through — fixed.)
 - **No individual buildings are drawn**: the separate building-footprint layer is gone, and building-tagged OSM polygons are excluded from the colored area layers. Only the white generalized urban area, colored land-use areas, and roads/paths remain.
 - No visible text at all: no labels, title block, legend, scale bar, north arrow, attribution or frame. (Only non-rendering `<title>`, `<desc>` and `<metadata>` elements remain; the `<metadata>` block includes the complete color key and method.)
 - Same road styling, projection, canvas and exact bounding box as the main map.
 - Rendering check: about 87% of the canvas is fully transparent (it is still mostly empty sea around the island).
 
 Editable Inkscape layer ids, bottom to top:
-`land`, `terrain-low`, `woodland`, `parks`, `terrain-high`, `urban`, `beaches`, `wetland`, `recreation`, `hospitality`, `commercial`, `civic`, `special-landuse`, `pedestrian-areas`, `coastline`, `roads` (`footpaths`, `road-casings`, `road-fills`).
+`land`, `terrain-low`, `woodland`, `parks`, `terrain-high`, `urban`, `beaches`, `wetland`, `recreation`, `hospitality`, `commercial`, `civic`, `special-landuse`, `inland-water`, `pedestrian-areas`, `coastline`, `roads` (`footpaths`, `road-casings`, `road-fills`).
 
 #### Colour key
 
@@ -60,6 +63,7 @@ Editable Inkscape layer ids, bottom to top:
 | Light green | `#afd38f` | **Parks, gardens, nature reserve** — `leisure=park/nature_reserve/garden` (≈ 2.9 ha) |
 | Light brown / sand | `#e9cf9b` | **Beaches and sandy coves** — `natural=beach`, `leisure=beach_resort` (≈ 7.0 ha) |
 | Teal-green | `#93c6b4` | **Wetland vegetation** — `natural=wetland` (≈ 0.4 ha) |
+| Light blue | `#97cadb` | **Inland water** — OSM `natural=water` polygons inside the island: Salina Grande (≈ 14.4 ha), Salina Chica lagoons and small ponds/basins (12 polygons, total ≈ 22.9 ha), same as the main map's `inland-water` layer |
 | Mint / aqua | `#8ecbb5` | **Sports fields / pitches** — `leisure=pitch` (≈ 2.6 ha) |
 | Peach | `#f3c18c` | **Playgrounds** — `leisure=playground` |
 | Soft rose | `#f1c6b7` | **Hotels and hospitality parcels** — non-building `tourism=hotel/hostel`, `leisure=resort` polygons (≈ 1.0 ha) |
@@ -74,9 +78,9 @@ Editable Inkscape layer ids, bottom to top:
 | Warm tan | `#d8c5a6` | **Rocky upland, 14–18 m** elevation |
 | Brown-tan | `#bfa283` | **High ridge / rocky upland, 18–21 m** elevation |
 | Dark warm brown | `#a6876c` | **Summit rock, 21 m and above** elevation |
-| Transparent | none | Ocean, inland water, marina and pools (not drawn) |
+| Transparent | none | Ocean / sea water, marina water, non-`natural=water` pools (not drawn) |
 
-All 224 OSM building footprints (≈ 7.2 ha) and 17 building-tagged area polygons (hotels, restaurants, shelters, town hall, etc.) are omitted; building footprints are used only internally to generate the white generalized urban envelope. The file now has 736 `<path>` elements (22 compound land-cover/terrain/coastline paths + 714 individual road/path lines) and no `buildings` layer.
+All 224 OSM building footprints (≈ 7.2 ha) and 17 building-tagged area polygons (hotels, restaurants, shelters, town hall, etc.) are omitted; building footprints are used only internally to generate the white generalized urban envelope. The file now has 748 `<path>` elements (34 land/terrain/coastline/inland-water/clip paths + 714 individual road/path lines) and no `buildings` layer.
 
 The four upland bands are derived from the same INEGI CEM 4.0 heightmap: the 16-bit height PNG is box-sampled to 566 × 916, Gaussian-smoothed (σ = 1.35 cells ≈ 10 m), and contoured at 10, 14, 18 and 21 m, then clipped to the coastline. They are drawn **over** woodland/park fills, so the high southern ridge reads as warm stone/rocky upland rather than green, while urban and beach polygons stay on top. Treat the contour lines as a smoothed cartographic generalization of the DEM, not survey-grade breaklines.
 
@@ -150,6 +154,17 @@ The `.pgw` values are for the **local** Transverse Mercator projection defined i
   ```
 - For real-time displacement in Blender, a downscaled copy (for example 4096 × 6633) is much lighter; use the full 16-bit image for final renders. Use `isla_mujeres_heightmap_8bit.png` for quick inspection.
 - Load 16-bit PNG as **Non-Color** in Blender, use it as a Displace texture or feed it into a Displacement shader, and multiply the sampled value by 24 m for true elevation. Ocean is 0, so a plane displaced directly sits at sea level around the island.
+
+## Blender relief scene
+
+`isla_mujeres_relief.blend` (Blender 5.2.4 LTS, EEVEE) puts the colored SVG map on the terrain so the depth is clearly visible:
+
+- **Drape:** `isla_mujeres_map_roads_only.svg` rasterised with Inkscape to a 2400 × 3886 transparent PNG, UV-mapped onto the mesh and packed into the `.blend`. Land-cover colors and roads therefore follow the actual relief.
+- **Mesh:** object `Isla Mujeres · Colored SVG Relief` — 1132 × 1832 vertices (2,073,824) / 2,070,861 quads over the exact local-Transverse-Mercator extent of the heightmap. Vertex heights come from `isla_mujeres_heightmap_16bit.png` resampled with a box filter (0–23.1 m); a point attribute `elevation_m` stores the true un-exaggerated elevation.
+- **Vertical scale: true 1:1 displacement, no exaggeration.** 1 Blender unit = 1 metre both horizontally and vertically. Object dimensions are `4423.31 × 7161.18 × 23.10 m` (X × Y × Z); vertex Z runs from 0.0 m to 23.096 m (the map's white level is 24 m). Vertex Z equals the `elevation_m` point attribute exactly (`Z = DN / 65535 × 24 m`), sampled from `isla_mujeres_heightmap_16bit.png`. The mesh sits at the world origin with scale `(1, 1, 1)`.
+- **Look:** low raking sun from the south-east (≈ 12° elevation, energy 6.4) so the real 1–23 m relief still shows shading and soft shadows, cool north-west fill, soft north rim light; clean turquoise-to-deep-teal stylized ocean shader; AgX Medium High Contrast view transform, exposure −0.05. The ocean plane sits at z = −0.12 m (true sea level).
+- **Camera:** `Camera · relief hero view`, 46 mm lens, oblique view from the south-west; render resolution 2560 × 1920, 64 samples. To re-render: open the `.blend` and press F12 (or `blender -b isla_mujeres_relief.blend -f 1`).
+- **Renders:** `isla_mujeres_relief_render.png` (hero, 2560 × 1920) and `isla_mujeres_relief_detail.png` (closer southern town/ridge view, 1920 × 1440). Because the relief is now physically true to scale (max 23 m over an ~8 km island), it reads as gentle low hills, as on the real island; the earlier 15× exaggerated preview is superseded.
 
 ## Sources and credits
 
